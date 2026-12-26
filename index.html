@@ -669,7 +669,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 
 .leaflet-pl-pane > svg{pointer-events:none}
-.gm-btn{top:58px;text-decoration:none;display:inline-flex;align-items:center}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -743,7 +742,6 @@ footer div{margin-bottom:3px}
   <div class="map-wrap">
     <div id="map"></div>
     <div id="tileNote" style="position:absolute;left:56px;top:12px;z-index:1000;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;max-width:60%">Übersichtskarte. Für alle Straßen und Dörfer die HTML-Datei in Safari öffnen.</div>
-    <a class="fs-btn gm-btn" id="gmView" href="https://www.google.com/maps" target="_blank" rel="noopener">Ausschnitt in Google Maps</a>
     <button class="fs-btn" id="fsBtn"><span id="fsLabel">Vollbild</span></button>
   </div>
   <footer>
@@ -805,9 +803,7 @@ function drawCities(){
   CITIES.forEach(c=>{ if(c[3]===1||(c[3]===2&&z>=8)||(c[3]===3&&z>=9)) put(c[0],c[1],c[2],c[3]); });
   if(z>=9) VIL.forEach(v=>{ if(z>=11||v[3]>=4||(z>=10&&v[3]>=2)) put(v[0],v[1],v[2],4); });
 }
-map.on('moveend zoomend',drawCities);
-function upGm(){const c=map.getCenter();document.getElementById('gmView').href='https://www.google.com/maps/@'+c.lat.toFixed(5)+','+c.lng.toFixed(5)+','+Math.min(20,map.getZoom()+1)+'z';}
-map.on('moveend',upGm);drawCities();
+map.on('moveend zoomend',drawCities);drawCities();
 
 const p4r=L.canvas({padding:.3,tolerance:8});
 const mLayer=L.layerGroup().addTo(map);
@@ -884,7 +880,6 @@ document.getElementById('fsBtn').addEventListener('click',()=>{
 });
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(appEl.classList.contains('pseudo-fs'))return;setFs(!!(document.fullscreenElement||document.webkitFullscreenElement));}));
 addEventListener('resize',()=>map.invalidateSize());
-upGm();
 }
 </script>
 </body>
